@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GiriShop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="logo">
+🛒 <b>GiriShop</b>
+</div>
+
+<div class="search-area">
+<input type="text" id="searchBox" placeholder="Search products...">
+<button onclick="searchProduct()">🔍</button>
+</div>
+
+<div class="menu">
+<a href="index.html">Home</a>
+<a href="profile.html">Profile</a>
+<a href="login.html">Login</a>
+<a href="cart.html">🛒 Cart</a>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<button class="slide-btn left" onclick="prevBanner()">❮</button>
+
+<img id="banner" src="images/banner1.png" alt="Banner">
+
+<button class="slide-btn right" onclick="nextBanner()">❯</button>
+
+</section>
+
+<section class="products">
+
+<h2>Featured Products</h2>
+
+<div class="product-box">
+
+<div class="card">
+<div class="badge">SALE</div>
+
+<a href="product.html">
+<img src="images/laptop.png" alt="Laptop">
+<h3>Laptop</h3>
+</a>
+
+<p>₹45,000</p>
+
+<button onclick="addToCart('Laptop',45000)">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<a href="mobile.html">
+<img src="images/mobile.png" alt="Mobile">
+<h3>Mobile</h3>
+</a>
+
+<p>₹18,999</p>
+
+<button onclick="addToCart('Mobile',18999)">Add to Cart</button>
+
+</div>
+
+<div class="card">
+
+<a href="headphone.html">
+<img src="images/headphone.png" alt="Headphone">
+<h3>Headphone</h3>
+</a>
+
+<p>₹2,499</p>
+
+<button onclick="addToCart('Headphone',2499)">Add to Cart</button>
+
+</div>
+
+</div>
+
+</section>
+<section class="categories">
+
+<h2>Shop by Category</h2>
+
+<div class="category-box">
+
+<div class="category">
+<img src="images/mobile.png" alt="Mobile">
+<h3>Mobiles</h3>
+</div>
+
+<div class="category">
+<img src="images/laptop.png" alt="Laptop">
+<h3>Laptops</h3>
+</div>
+
+<div class="category">
+<img src="images/fashion.png" alt="Fashion">
+<h3>Fashion</h3>
+</div>
+
+<div class="category">
+<img src="images/grocery.png" alt="Grocery">
+<h3>Grocery</h3>
+</div>
+
+<div class="category">
+<img src="images/shoes.png" alt="Shoes">
+<h3>Shoes</h3>
+</div>
+
+<div class="category">
+<img src="images/watch.png" alt="Watch">
+<h3>Watch</h3>
+</div>
+
+<div class="category">
+<img src="images/camera.png" alt="Camera">
+<h3>Camera</h3>
+</div>
+
+</div>
+
+</section>
+
+<script>
+function addToCart(product, price){
+    alert(product + " Added to Cart!");
+}
+
+let banners = [
+    "images/banner1.png",
+    "images/banner2.png",
+    "images/banner3.png"
+];
+
+let current = 0;
+
+function nextBanner(){
+    current++;
+    if(current >= banners.length){
+        current = 0;
+    }
+    document.getElementById("banner").src = banners[current];
+}
+
+function prevBanner(){
+    current--;
+    if(current < 0){
+        current = banners.length - 1;
+    }
+    document.getElementById("banner").src = banners[current];
+}
+
+setInterval(nextBanner, 3000);
+function searchProduct(){
+
+let text = document.getElementById("searchBox").value.toLowerCase();
+
+if(text=="laptop"){
+window.location.href="product.html";
+}
+else if(text=="mobile"){
+window.location.href="mobile.html";
+}
+else if(text=="headphone"){
+window.location.href="headphone.html";
+}
+else{
+alert("Product Not Found");
+}
+
+}
+</script>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

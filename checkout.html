@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment - GiriShop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">🛒 GiriShop</div>
+
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</header>
+
+<div class="payment-box">
+
+<h1>Payment</h1>
+
+<input type="text" placeholder="Card Holder Name">
+
+<input type="text" placeholder="Card Number">
+
+<div class="row">
+<input type="text" placeholder="MM/YY">
+<input type="text" placeholder="CVV">
+</div>
+<div class="row">
+    <input type="text" placeholder="MM/YY">
+    <input type="text" placeholder="CVV">
+</div>
+
+<h3>Select Payment Method</h3>
+
+<div class="payment-method">
+
+<label><input type="radio" name="payment" value="card" checked> 💳 Card</label>
+<label><input type="radio" name="payment" value="phonepe"> 📱 PhonePe</label>
+<label><input type="radio" name="payment" value="gpay"> 🟢 Google Pay</label>
+<label><input type="radio" name="payment" value="bhim"> 🇮🇳 BHIM UPI</label>
+<label><input type="radio" name="payment" value="cod"> 🚚 Cash on Delivery</label>
+
+</div>
+
+<button onclick="payNow()">Pay Now</button>
+
+</div>
+
+<script>
+function payNow(){
+
+    let method = document.querySelector('input[name="payment"]:checked');
+
+    if(method == null){
+        alert("Please select a payment method!");
+        return;
+    }
+
+    let payment = method.value;
+
+    if(payment == "cod"){
+        alert("Cash on Delivery Selected");
+    }
+    else if(payment == "phonepe"){
+        alert("PhonePe Payment Selected");
+    }
+    else if(payment == "gpay"){
+        alert("Google pay Selected");
+    }
+    else if(payment == "bhim"){
+        alert("BHIM UPI Selected");
+    }
+    else if(payment == "card"){
+        alert("Card Payment Selected");
+    }
+
+    window.location.href = "success.html";
+}
+</script>
+
+</body>
+</html>

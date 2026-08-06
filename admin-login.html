@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Login - GiriShop</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+<div class="logo">
+🛒 <b>GiriShop Admin</b>
+</div>
+
+</header>
+
+
+<div class="payment-box">
+
+
+<h1>Admin Login</h1>
+
+
+<input type="text" id="username" placeholder="Username">
+
+
+<input type="password" id="password" placeholder="Password">
+
+
+<button onclick="loginAdmin()">
+Login
+</button>
+
+
+</div>
+
+
+
+<script>
+
+function loginAdmin(){
+
+let user = document.getElementById("username").value;
+
+let pass = document.getElementById("password").value;
+
+
+if(user=="girishop" && pass=="giri@kushal429@"){
+
+window.location.href="admin.html";
+
+}
+
+else{
+
+alert("Wrong Username or Password");
+
+}
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GiriShop Admin Panel</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+<div class="logo">
+🛒 <b>GiriShop Admin</b>
+</div>
+
+</header>
+
+
+
+<div class="payment-box">
+
+
+<h1>Admin Panel</h1>
+<a href="orders.html">
+<button>
+View Orders
+</button>
+</a>
+
+<input type="text" id="productName" placeholder="Product Name">
+
+
+<input type="text" id="productPrice" placeholder="Product Price">
+
+
+<input type="text" id="productImage" placeholder="Product Image">
+
+
+<button onclick="saveProduct()">
+Save Product
+</button>
+
+
+
+</div>
+
+
+
+
+<script>
+
+function saveProduct(){
+
+let name = document.getElementById("productName").value;
+
+let price = document.getElementById("productPrice").value;
+
+let image = document.getElementById("productImage").value;
+
+
+localStorage.setItem("productName",name);
+localStorage.setItem("productPrice",price);
+localStorage.setItem("productImage",image);
+
+
+alert("Product Saved Successfully!");
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
